@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Crystal Core: Last Stand</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="gl"></div>
+
+<!-- HUD -->
+<div id="hud" hidden>
+  <div id="topLeft">
+    <div class="coins">🪙 <b id="coins">0</b></div>
+    <div class="bars">
+      <div class="lbl">YOU</div><div class="bar hp"><i id="plBar"></i></div>
+    </div>
+    <div id="boosts"></div>
+  </div>
+  <div id="topCenter">
+    <div id="waveLine">Wave 1</div>
+    <div class="lbl" id="coreText">Core HP 0 / 0</div>
+    <div class="bar core"><i id="coreBar"></i></div>
+    <div id="timer">00:00</div>
+  </div>
+  <div id="topRight">
+    <button id="shopBtn" class="hbtn">🛒 SHOP <kbd>B</kbd></button>
+    <button id="armBtn" class="hbtn">⚔ ARMORY <kbd>V</kbd></button>
+    <div id="kills">0 defeated</div>
+  </div>
+  <div id="hotbar"></div>
+  <div id="ammo"></div>
+  <div id="crosshair"></div>
+  <div id="toasts"></div>
+  <div id="respawn" hidden>You fell! Respawning…</div>
+  <div id="lowCore" hidden>CORE IS LOW!</div>
+</div>
+
+<!-- touch controls -->
+<div id="touch" hidden>
+  <div id="joy"><div id="knob"></div></div>
+  <button id="tFire">FIRE</button>
+  <button id="tJump">JUMP</button>
+  <button id="tReload">R</button>
+  <button id="tSwap">⇄</button>
+</div>
+
+<!-- Start menu -->
+<div class="overlay" id="menu">
+  <div class="card wide">
+    <h1>Crystal Core <span>Last Stand</span></h1>
+    <p class="sub">Protect the glowing Crystal Core from zombies, runners, tanks, exploders, spitters and a boss every 5th wave. Earn coins, build turrets, buy and upgrade weapons.</p>
+    <div class="diffs" id="diffs"></div>
+    <div class="endless">
+      <b>ENDLESS</b> — no wave goal. Survive for
+      <input id="endMin" type="number" min="1" max="60" value="10"> minutes with the difficulty you pick above.
+      <button id="endBtn" class="big alt">START ENDLESS</button>
+    </div>
+    <p class="how"><b>WASD</b> move · <b>Mouse</b> look (click the game to lock) · <b>Left click</b> attack · <b>1-9</b> / <b>Q</b> weapon · <b>R</b> reload · <b>Space</b> jump · <b>B</b> shop · <b>V</b> armory · <b>Wheel</b> zoom</p>
+    <p class="best" id="bestLine"></p>
+  </div>
+</div>
+
+<!-- Shop -->
+<div class="overlay panelov" id="shop" hidden>
+  <div class="card">
+    <h2>🛒 Shop <button class="x" data-close="shop">✕</button></h2>
+    <div class="row"><div><b>Build Turret</b><small id="turretInfo"></small></div><button id="buyTurret">Buy</button></div>
+    <div class="row"><div><b>Weapon Damage +25%</b><small id="upInfo"></small></div><button id="buyUp">Upgrade</button></div>
+    <div class="row"><div><b>Repair Core +60</b><small>Heals the Crystal Core</small></div><button id="buyRepair">40 🪙</button></div>
+    <p class="note">Coins and upgrades reset at the start of every round.</p>
+  </div>
+</div>
+
+<!-- Armory -->
+<div class="overlay panelov" id="armory" hidden>
+  <div class="card wide">
+    <h2>⚔ Armory <button class="x" data-close="armory">✕</button></h2>
+    <div id="armList"></div>
+  </div>
+</div>
+
+<!-- End -->
+<div class="overlay" id="endScreen" hidden>
+  <div class="card">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <div class="stats" id="endStats"></div>
+    <button class="big" id="againBtn">PLAY AGAIN</button>
+  </div>
+</div>
+
+<script src="src/three-bundle.js"></script>
+<script src="src/data.js"></script>
+<script src="src/world.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
