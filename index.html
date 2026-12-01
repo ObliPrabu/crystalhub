@@ -1216,5 +1216,18 @@
         });
       })();
     </script>
+  <script>
+      /* Play buttons open the full 3D game */
+      (function () {
+        ["btnStart", "btnOverlayStart"].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (!b) return;
+          b.addEventListener("click", function (e) {
+            e.stopImmediatePropagation(); e.preventDefault();
+            window.open("crystalcorelaststand/", "_blank", "noopener");
+          }, true);
+        });
+      })();
+    </script>
   </body>
 </html>
